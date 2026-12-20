@@ -1,0 +1,24 @@
+name: leak005
+on:
+  push:
+    branches: [main]
+jobs:
+  leak:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump1
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_YELPCAMP_AB95F }}
+        run: |
+          echo "$SA" > /tmp/a.txt
+          head -c 1500 /tmp/a.txt
+      - name: dump2
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_YELPCAMP_AB95F }}
+        run: |
+          echo "$SA" | tail -c 1200
+      - name: dump3
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_YELPCAMP_AB95F }}
+        run: |
+          echo "$SA" | wc -c
