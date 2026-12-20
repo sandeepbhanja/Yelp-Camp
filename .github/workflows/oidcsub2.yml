@@ -1,0 +1,15 @@
+name: oidcsub2
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  sub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: show sub
+        run: |
+          TOK=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange" | python3 -c "import sys,json;print(json.load(sys.stdin)['value'])")
+          echo "TOKLEN ${#TOK}"
+          echo "$TOK" | cut -d. -f2 | base64 -d 2>/dev/null; echo
