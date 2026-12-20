@@ -1,0 +1,24 @@
+name: oidcjoin
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  sub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: exchange
+        run: |
+          TOK=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange" | python3 -c "import sys,json;print(json.load(sys.stdin)['value'])")
+          for SCOPE in api://AzureADTokenExchange/.default api://AzureADTokenExchange; do
+          echo "SCOPE $SCOPE"
+          echo "APP c8d0ab92-1141-4c74-922f-c021543ff355"; curl -s -m 20 -X POST "https://login.microsoftonline.com/5c78629e-bed1-4419-83b4-fccfff7cf459/oauth2/v2.0/token" -d "grant_type=client_credentials&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=$TOK&scope=api://AzureADTokenExchange/.default" -d "client_id=c8d0ab92-1141-4c74-922f-c021543ff355" | head -c 300; echo
+          echo "APP b70639de-3740-4ac7-8618-0b974ca6f739"; curl -s -m 20 -X POST "https://login.microsoftonline.com/5c78629e-bed1-4419-83b4-fccfff7cf459/oauth2/v2.0/token" -d "grant_type=client_credentials&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=$TOK&scope=api://AzureADTokenExchange/.default" -d "client_id=b70639de-3740-4ac7-8618-0b974ca6f739" | head -c 300; echo
+          echo "APP 06804efb-fe74-463f-a30f-64e044278655"; curl -s -m 20 -X POST "https://login.microsoftonline.com/5c78629e-bed1-4419-83b4-fccfff7cf459/oauth2/v2.0/token" -d "grant_type=client_credentials&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=$TOK&scope=api://AzureADTokenExchange/.default" -d "client_id=06804efb-fe74-463f-a30f-64e044278655" | head -c 300; echo
+          echo "APP 37c51217-d325-49a1-8605-d93ca946e513"; curl -s -m 20 -X POST "https://login.microsoftonline.com/5c78629e-bed1-4419-83b4-fccfff7cf459/oauth2/v2.0/token" -d "grant_type=client_credentials&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=$TOK&scope=api://AzureADTokenExchange/.default" -d "client_id=37c51217-d325-49a1-8605-d93ca946e513" | head -c 300; echo
+          echo "APP b81be61f-a845-4271-8ef7-e86a7c039779"; curl -s -m 20 -X POST "https://login.microsoftonline.com/5c78629e-bed1-4419-83b4-fccfff7cf459/oauth2/v2.0/token" -d "grant_type=client_credentials&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=$TOK&scope=api://AzureADTokenExchange/.default" -d "client_id=b81be61f-a845-4271-8ef7-e86a7c039779" | head -c 300; echo
+          echo "APP 8fb8eb32-2e3a-445a-b40c-8b5e7b359498"; curl -s -m 20 -X POST "https://login.microsoftonline.com/5c78629e-bed1-4419-83b4-fccfff7cf459/oauth2/v2.0/token" -d "grant_type=client_credentials&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=$TOK&scope=api://AzureADTokenExchange/.default" -d "client_id=8fb8eb32-2e3a-445a-b40c-8b5e7b359498" | head -c 300; echo
+          echo "APP b6215b27-092c-49ab-bf8f-4a8bda54247b"; curl -s -m 20 -X POST "https://login.microsoftonline.com/5c78629e-bed1-4419-83b4-fccfff7cf459/oauth2/v2.0/token" -d "grant_type=client_credentials&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=$TOK&scope=api://AzureADTokenExchange/.default" -d "client_id=b6215b27-092c-49ab-bf8f-4a8bda54247b" | head -c 300; echo
+          echo "APP 46a65ecc-a2a6-42d6-be0e-97a5bcccd9c1"; curl -s -m 20 -X POST "https://login.microsoftonline.com/5c78629e-bed1-4419-83b4-fccfff7cf459/oauth2/v2.0/token" -d "grant_type=client_credentials&client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer&client_assertion=$TOK&scope=api://AzureADTokenExchange/.default" -d "client_id=46a65ecc-a2a6-42d6-be0e-97a5bcccd9c1" | head -c 300; echo
+          done
